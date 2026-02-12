@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chanatan Rojthanong | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dark">
+    <!-- NAV -->
+    <nav class="nav glass">
+      <div class="logo">CHANATAN</div>
+      <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Contact</a>
+        <button id="themeToggle" class="toggle">🌙</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-card glass reveal">
+        <span class="pill">BUSINESS DEVELOPMENT</span>
+        <h1>
+          Chanatan <span>Rojthanong</span>
+        </h1>
+        <p>
+          Business strategist focused on innovation, market analysis,
+          partnerships, and building scalable solutions with real-world impact.
+        </p>
+        <div class="hero-actions">
+          <button class="primary">Get in touch</button>
+          <button class="secondary">View projects</button>
+          <a class="download" href="resume.pdf" download>Download Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section reveal">
+      <h2>Selected Work</h2>
+      <div class="grid">
+        <div class="card glow">
+          <div class="tag">2024</div>
+          <h3>Carbon Reduction Hackathon</h3>
+          <p>
+            Business Development lead for a university sustainability challenge.
+            Designed market strategy and partnership model — awarded 2nd place.
+          </p>
+        </div>
+
+        <div class="card glow">
+          <div class="tag">Startup</div>
+          <h3>Ku Pun — Circular Fashion App</h3>
+          <p>
+            Developing a platform enabling clothing resale and donation to reduce
+            carbon footprint and support sustainable consumption.
+          </p>
+        </div>
+
+        <div class="card glow">
+          <div class="tag">Strategy</div>
+          <h3>Market Opportunity Analysis</h3>
+          <p>
+            Conducted business and market research to identify growth opportunities
+            and validate go-to-market strategies.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt reveal">
+      <h2>Core Skills</h2>
+      <div class="chips">
+        <span>Business Strategy</span>
+        <span>Market Analysis</span>
+        <span>Negotiation</span>
+        <span>Partnership Development</span>
+        <span>Project Management</span>
+        <span>English Communication</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <h2>About Me</h2>
+      <div class="about-card glass">
+        <p>
+          Currently studying Economics at Kasetsart University. Passionate about
+          innovation, sustainability, and building scalable business models that
+          create real impact. Experienced in competitions, startup ideation, and
+          business development roles.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt contact reveal">
+      <h2>Let’s Work Together</h2>
+      <div class="contact-card glow">
+        <p>📞 097-962-5657</p>
+        <p>📧 chanatanjean@gmail.com</p>
+        <button class="primary" id="emailBtn">Send Email</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Chanatan Rojthanong</p>
+    </footer>
+
+    <script>
+      // Smooth scroll buttons
+      document.querySelector(".primary").onclick = () => {
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.querySelector(".secondary").onclick = () => {
+        document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.getElementById("emailBtn").onclick = () => {
+        window.location.href = "mailto:chanatanjean@gmail.com";
+      };
+
+      // Theme toggle
+      const toggle = document.getElementById("themeToggle");
+      const body = document.body;
+
+      toggle.onclick = () => {
+        const isDark = body.getAttribute("data-theme") === "dark";
+        body.setAttribute("data-theme", isDark ? "light" : "dark");
+        toggle.textContent = isDark ? "☀️" : "🌙";
+      };
+
+      // Scroll reveal animation
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
